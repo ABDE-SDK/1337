@@ -128,9 +128,6 @@ char	*get_next_line(int fd)
 	}
 	line = clean_line_and_save_remain(&fd_node->stash);
 	if (!fd_node->stash)
-	{
 		free_node(fd, &head_stash);
-		return (NULL);
-	}
 	return (line);
 }
