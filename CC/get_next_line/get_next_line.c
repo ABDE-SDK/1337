@@ -72,12 +72,12 @@ static char	*save_the_remain(char *stash)
 	i = 0;
 	while (stash[i] && stash[i] != '\n')
 		i++;
+	if (stash[i] == '\n')
+		i++;
 	if (!stash[i])
 		return (clean_and_null(stash));
-	remain = ft_substr(stash, i + 1, ft_strlen(stash) - (i + 1));
+	remain = ft_substr(stash, i, ft_strlen(stash) - i);
 	free(stash);
-	if (remain && !*remain)
-		return (clean_and_null(remain));
 	return (remain);
 }
 
@@ -92,6 +92,8 @@ char	*get_next_line(int fd)
 	if (!stash)
 		return (NULL);
 	line = get_clean_line(stash);
+	if (!line)
+		return (clean_and_null(stash));
 	stash = save_the_remain(stash);
 	return (line);
 }
