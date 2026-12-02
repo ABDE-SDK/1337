@@ -12,9 +12,13 @@
 
 #include "get_next_line.h"
 
-static char	*clean_and_null(char *ptr)
+static char	*clean_and_null(char **ptr)
 {
-	free(ptr);
+	if (ptr && *ptr)
+	{
+		free(*ptr);
+		*ptr = NULL;
+	}
 	return (NULL);
 }
 
@@ -26,7 +30,7 @@ static char	*read_until_nl(int fd, char *stash)
 
 	buf = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
 	if (!buf)
-		return (clean_and_null(stash));
+		return (clean_and_null(&stash));
 	bytes_read = read(fd, buf, BUFFER_SIZE);
 	while (bytes_read > 0)
 	{
@@ -35,14 +39,14 @@ static char	*read_until_nl(int fd, char *stash)
 		stash = ft_strjoin(old_stash, buf);
 		free(old_stash);
 		if (!stash)
-			return (clean_and_null(buf));
+			return (clean_and_null(&buf));
 		if (ft_strchr(buf, '\n'))
 			break ;
 		bytes_read = read(fd, buf, BUFFER_SIZE);
 	}
 	free(buf);
 	if (bytes_read == -1)
-		return (clean_and_null(stash));
+		return (clean_and_null(&stash));
 	return (stash);
 }
 
@@ -75,7 +79,7 @@ static char	*save_the_remain(char *stash)
 	if (stash[i] == '\n')
 		i++;
 	if (!stash[i])
-		return (clean_and_null(stash));
+		return (clean_and_null(&stash));
 	remain = ft_substr(stash, i, ft_strlen(stash) - i);
 	free(stash);
 	return (remain);
@@ -93,7 +97,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	line = get_clean_line(stash);
 	if (!line)
-		return (clean_and_null(stash));
+		return (clean_and_null(&stash));
 	stash = save_the_remain(stash);
 	return (line);
 }

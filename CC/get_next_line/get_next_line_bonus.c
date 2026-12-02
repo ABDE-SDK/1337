@@ -114,20 +114,22 @@ char	*get_next_line(int fd)
 	static t_list	*head_stash;
 	t_list			*fd_node;
 	char			*line;
+	char			*temp_stash;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	fd_node = get_node(&head_stash, fd);
 	if (!fd_node)
 		return (NULL);
-	fd_node->stash = read_until_nl(fd_node);
-	if (!fd_node->stash)
+	temp_stash = read_until_nl(fd_node);
+	if (!temp_stash)
 	{
 		free_node(fd, &head_stash);
 		return (NULL);
 	}
+	fd_node->stash = temp_stash;
 	line = clean_line_and_save_remain(&fd_node->stash);
-	if (!fd_node->stash)
+	if (!fd_node->stash || !line)
 		free_node(fd, &head_stash);
 	return (line);
 }

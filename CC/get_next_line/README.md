@@ -95,10 +95,7 @@ int main(void)
 
     fd = open("test_mandatory.txt", O_RDONLY);
     if (fd < 0)
-    {
-        perror("Error opening file");
-        return (1);
-    }
+    	return (1);
     while ((line = get_next_line(fd)) != NULL)
     {
         printf("%s", line);
