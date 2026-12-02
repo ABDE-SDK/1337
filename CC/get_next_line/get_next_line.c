@@ -50,54 +50,47 @@ static char	*read_until_nl(int fd, char *stash)
 	return (stash);
 }
 
-static char	*get_clean_line(char *stash)
+static char	*clean_line_save_remain(char **stash)
 {
-	size_t	i;
-	char	*line;
-
-	if (!stash || !*stash)
-		return (NULL);
-	i = 0;
-	while (stash[i] && stash[i] != '\n')
-		i++;
-	if (stash[i] == '\n')
-		i++;
-	line = ft_substr(stash, 0, i);
-	return (line);
-}
-
-static char	*save_the_remain(char *stash)
-{
-	char	*remain;
+	char	*clean_line;
+	char	*old_stash;
 	size_t	i;
 
-	if (!stash)
+	if (!*stash || !**stash)
 		return (NULL);
 	i = 0;
-	while (stash[i] && stash[i] != '\n')
+	while ((*stash)[i] && (*stash)[i] != '\n')
 		i++;
-	if (stash[i] == '\n')
+	if ((*stash)[i] == '\n')
 		i++;
-	if (!stash[i])
-		return (clean_and_null(&stash));
-	remain = ft_substr(stash, i, ft_strlen(stash) - i);
-	free(stash);
-	return (remain);
+	clean_line = ft_substr(*stash, 0, i);
+	old_stash = *stash;
+	if (old_stash && clean_line)
+		*stash = ft_substr(*stash, i, ft_strlen(*stash) - i);
+	else
+		*stash = NULL;
+	if (!clean_line || (old_stash[i] && !*stash))
+	{
+		free(old_stash);
+		return (clean_and_null(&clean_line));
+	}
+	free(old_stash);
+	return (clean_line);
 }
 
 char	*get_next_line(int fd)
 {
 	static char	*stash;
 	char		*line;
+	char		*remain;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	stash = read_until_nl(fd, stash);
 	if (!stash)
 		return (NULL);
-	line = get_clean_line(stash);
+	line = clean_line_save_remain(&stash);
 	if (!line)
 		return (clean_and_null(&stash));
-	stash = save_the_remain(stash);
 	return (line);
 }
