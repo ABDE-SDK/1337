@@ -82,7 +82,6 @@ char	*get_next_line(int fd)
 {
 	static char	*stash;
 	char		*line;
-	char		*remain;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
