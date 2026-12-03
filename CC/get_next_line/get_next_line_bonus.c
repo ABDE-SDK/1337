@@ -13,7 +13,7 @@
 #include "get_next_line_bonus.h"
 #include <stdlib.h>
 
-t_list	*get_node(t_list **head_stash, int fd)
+static t_list	*get_node(t_list **head_stash, int fd)
 {
 	t_list	*curr;
 	t_list	*new_node;
@@ -35,7 +35,7 @@ t_list	*get_node(t_list **head_stash, int fd)
 	return (new_node);
 }
 
-void	free_node(int fd, t_list **head_stash)
+static void	free_node(int fd, t_list **head_stash)
 {
 	t_list	*curr;
 	t_list	*prev;
@@ -59,7 +59,7 @@ void	free_node(int fd, t_list **head_stash)
 	}
 }
 
-char	*read_until_nl(t_list *node)
+static char	*read_until_nl(t_list *node)
 {
 	char	*buf;
 	char	*old_stash;
@@ -85,7 +85,7 @@ char	*read_until_nl(t_list *node)
 	return (node->stash);
 }
 
-char	*clean_line_and_save_remain(char **stash)
+static char	*clean_line_and_save_remain(char **stash)
 {
 	char	*old_stash;
 	char	*clean_line;
