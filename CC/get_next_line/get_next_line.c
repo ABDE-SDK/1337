@@ -65,7 +65,7 @@ static char	*clean_line_save_remain(char **stash)
 		i++;
 	clean_line = ft_substr(*stash, 0, i);
 	old_stash = *stash;
-	if (old_stash && clean_line)
+	if (old_stash[i] && clean_line)
 		*stash = ft_substr(*stash, i, ft_strlen(*stash) - i);
 	else
 		*stash = NULL;

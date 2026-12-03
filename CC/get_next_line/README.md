@@ -21,11 +21,9 @@ In the mandatory part, `get_next_line` retains unread data across function invoc
 
 1. **Buffered Reading Loop (`read_until_nl`):** A temporary buffer of size `BUFFER_SIZE + 1` is allocated. The `read()` system call reads up to `BUFFER_SIZE` bytes per iteration. The buffer is null-terminated and concatenated (`ft_strjoin`) with the existing `stash` until `stash` contains a newline character (`\n`), `read()` returns `0` (EOF), or `read()` returns `-1` (read error).
 
-2. **Line Extraction (`get_clean_line`):** Scans `stash` up to the first newline character `\n` (inclusive) or null terminator `\0`. It allocates and extracts the complete line (including `\n` if present) into `clean_line` using `ft_substr` and returns it to the caller. If `stash` is empty or `NULL`, it returns `NULL`.
+2. **Line Extraction and Stash Trimming (`clean_line_save_remain`):** Scans `stash` up to the first newline character `\n` (inclusive) or null terminator `\0`. It extracts the complete line using `ft_substr` and returns it to the caller. It then identifies any remaining unread bytes immediately after the extracted line. If leftover characters exist, it allocates a new substring using `ft_substr`, updates `stash` to point to the remaining data, and frees the old `stash`. If no characters remain, it frees the old `stash` and sets `*stash = NULL`.
 
-3. **Stash Trimming (`save_the_remain`):** Identifies the starting index of any remaining unread bytes immediately following the extracted line's `\n`. If leftover characters exist, it allocates a new substring using `ft_substr` for the remaining data, updates `stash` to point to this new memory block, and frees the old `stash`. If no remaining characters exist, it frees `stash` and sets `*stash = NULL`.
-
-4. **Error & Memory Protection:** If `read()` encounters an error or `malloc()` fails, any previously allocated `stash` is freed and set to `NULL` to prevent memory leaks.
+3. **Error & Memory Protection:** If `read()` encounters an error or `malloc()` fails, any previously allocated `stash` is freed and set to `NULL` to prevent memory leaks.
 
 #### Mandatory Algorithm Justification
 

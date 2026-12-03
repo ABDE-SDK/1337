@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
+#include <stdlib.h>
 
 t_list	*get_node(t_list **head_stash, int fd)
 {
@@ -86,7 +87,7 @@ char	*read_until_nl(t_list *node)
 
 char	*clean_line_and_save_remain(char **stash)
 {
-	char	*line;
+	char	*old_stash;
 	char	*clean_line;
 	size_t	i;
 
@@ -98,14 +99,18 @@ char	*clean_line_and_save_remain(char **stash)
 	if ((*stash)[i] == '\n')
 		i++;
 	clean_line = ft_substr(*stash, 0, i);
-	if (!clean_line)
-		return (NULL);
-	line = *stash;
-	if (line[i])
-		*stash = ft_substr(line, i, ft_strlen(line) - i);
+	old_stash = *stash;
+	if (old_stash[i] && clean_line)
+		*stash = ft_substr(old_stash, i, ft_strlen(old_stash) - i);
 	else
 		*stash = NULL;
-	free(line);
+	if (!clean_line || (old_stash[i] && !*stash))
+	{
+		free(old_stash);
+		free(clean_line);
+		return (NULL);
+	}
+	free(old_stash);
 	return (clean_line);
 }
 
