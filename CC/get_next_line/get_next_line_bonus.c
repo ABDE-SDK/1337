@@ -6,12 +6,11 @@
 /*   By: asidki <asidki@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 18:06:10 by asidki            #+#    #+#             */
-/*   Updated: 2026/11/24 15:45:02 by asidki           ###   ########.fr       */
+/*   Updated: 2026/12/04 22:12:47 by asidki           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
-#include <stdlib.h>
 
 static t_list	*get_node(t_list **head_stash, int fd)
 {
